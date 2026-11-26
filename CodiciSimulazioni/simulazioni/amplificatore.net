@@ -1,0 +1,35 @@
+* Amplificatore CE a BJT 2N2222 
+
+* --- Parametri di progetto --- (valori di partenza = esercitazione #3)
+.param RB1=4.26k RB2=1.74k RC=4k RE=1.6k
+.param CB=100u CC=100u CE=100u
+
+* --- Alimentazione e generatore di segnale ---
+VCC vcc 0 9
+VS  in  0 SINE(0 1m 500k) AC 1
+RS  in  s  100
+
+* --- Partitore di base ---
+RB1 vcc b {RB1}
+RB2 b   0 {RB2}
+
+* --- Transistor e resistenze di collettore/emettitore ---
+Q1  c b e 2N2222
+RC  vcc c {RC}
+RE  e   0 {RE}
+
+* --- Condensatori di disaccoppiamento ---
+CB  s  b   {CB}
+CE  e  0   {CE}
+CC  c  out {CC}
+
+* --- Carico (fisso) ---
+RL  out 0 500
+
+* Modello del 2N2222 (dalla libreria standard di LTspice)
+.model 2N2222 NPN(IS=1E-14 VAF=100 BF=200 IKF=0.3 XTB=1.5 BR=3 CJC=8E-12 CJE=25E-12 TR=100E-9 TF=400E-12 RB=10 RC=.3 RE=.2)
+
+* --- Analisi in frequenza ---
+.ac dec 100 10m 1e10
+
+.end
